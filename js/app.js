@@ -14,7 +14,7 @@
 
 const CONFIG = {
     telegramBotToken: '',   // e.g. 7123456789:AABBccDDeeFFggHH...
-    telegramChatId:   'APNA_CHAT_ID_YAHAN_DALO'       // e.g. -1001234567890
+    telegramChatId:   '-1003840610447'       // e.g. -1001234567890
 };
 
 // ==========================================
