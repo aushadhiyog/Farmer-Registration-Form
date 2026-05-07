@@ -419,6 +419,44 @@
         @media print { .no-print { display:none !important; } }
         .border-red-500 { border-color:#ef4444 !important; }
     </style>
+    <script>
+// 1. Right-click disable
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+  return false;
+});
+
+// 2. F12, Ctrl+U, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C block
+document.addEventListener('keydown', function(e) {
+  // F12
+  if (e.key === 'F12') { e.preventDefault(); return false; }
+  
+  // Ctrl+U (View Source)
+  if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
+  
+  // Ctrl+Shift+I (DevTools)
+  if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
+  
+  // Ctrl+Shift+J (Console)
+  if (e.ctrlKey && e.shiftKey && e.key === 'J') { e.preventDefault(); return false; }
+  
+  // Ctrl+Shift+C (Inspector)
+  if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); return false; }
+  
+  // Ctrl+S (Save page)
+  if (e.ctrlKey && e.key === 's') { e.preventDefault(); return false; }
+});
+
+// 3. DevTools open detection (debugger loop)
+setInterval(function() {
+  const start = new Date();
+  debugger;
+  const end = new Date();
+  if (end - start > 100) {
+    document.body.innerHTML = '<h1 style="text-align:center; margin-top:20%; font-family:sans-serif;">Access Denied</h1>';
+  }
+}, 1000);
+</script>
 </head>
 <body>
 
@@ -502,7 +540,7 @@
 <!-- ══════════════════════ HEADER ══════════════════════ -->
 <header class="sticky top-0 z-50" style="background:linear-gradient(135deg, var(--brand) 0%, #0f2310 100%);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 2px 16px rgba(0,0,0,.18);">
     <div class="gold-divider" style="height:1.5px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.5),transparent);"></div>
-    <div class="container mx-auto px-4" style="display:flex;align-items:center;justify-content:space-between;height:80px;">
+    <div class="container mx-auto px-4" style="display:flex;align-items:center;justify-content:space-between;height:60px;">
         <div style="display:flex;align-items:center;gap:12px;">
             <div class="logo-mark">
                 <img src="Logo.png" alt="Aushadhiyog Logo"
@@ -515,24 +553,24 @@
             </div>
             <div>
                 <h1 style="font-family:var(--ff);font-size:1.65rem;font-weight:700;font-style:italic;color:#fff;line-height:1.1;letter-spacing:-.01em;" data-hi="औषधियोग" data-en="Aushadhiyog">औषधियोग</h1>
-                <p style="font-size:.75rem;color:rgba(200,168,75,.85);font-weight:600;letter-spacing:.1em;text-transform:uppercase;" data-hi="किसान पंजीकरण" data-en="Farmer Registration">किसान पंजीकरण</p>
+                <p style="font-size:.75rem;color:#C8A84B;font-weight:600;letter-spacing:.1em;text-transform:uppercase;" data-hi="किसान पंजीकरण" data-en="Farmer Registration">किसान पंजीकरण</p>
             </div>
         </div>
 
         <div style="display:flex;align-items:center;gap:18px;">
             <div class="hidden md:flex" style="align-items:center;gap:22px;">
-                <a href="tel:+917250915077" class="contact-link" style="display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;letter-spacing:.02em;">
+                <a href="tel:+917004070520" class="contact-link" style="display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;letter-spacing:.02em;">
                     <svg style="width:13px;height:13px;stroke:currentColor;fill:none;flex-shrink:0;" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                     </svg>
-                    <span data-hi="सहायता: 7250915077" data-en="Support: 7250915077">सहायता: 7250915077</span>
+                    <span data-hi="सहायता: 7004070520" data-en="Support: 7004070520">सहायता: 7004070520</span>
                 </a>
                 <a href="mailto:aushadhiyog@gmail.com" class="contact-link" onclick="handleEmailClick(event,'aushadhiyog@gmail.com')" style="display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;letter-spacing:.02em;">
                     <svg style="width:13px;height:13px;stroke:currentColor;fill:none;flex-shrink:0;" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
                     <span>aushadhiyog@gmail.com</span>
-                </a>
+                </a> 
             </div>
             <div class="lang-toggle" id="headerLangToggle">
                 <button class="lang-toggle-btn active" id="headerHindi" onclick="switchLang('hi')">हिंदी</button>
@@ -598,6 +636,8 @@
 
         <!-- ══ STEP 1: Personal Info ══ -->
         <div class="form-step active" data-step="1">
+
+
             <h2 class="step-title">
                 <span class="step-title-num">1</span>
                 <span data-hi="व्यक्तिगत एवं संपर्क जानकारी" data-en="Personal & Contact Information">व्यक्तिगत एवं संपर्क जानकारी</span>
@@ -897,11 +937,11 @@
             <!-- WhatsApp Banner -->
             <div class="wa-banner">
                 <p style="margin:0;font-size:.9rem;font-weight:600;color:#166534;" data-hi="अधिक जानकारी और सहायता के लिए, WhatsApp पर हमसे जुड़ें" data-en="For further queries and information, connect with us via WhatsApp">अधिक जानकारी और सहायता के लिए, WhatsApp पर हमसे जुड़ें</p>
-                <a href="https://wa.me/917250915077" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/917004070520" target="_blank" rel="noopener noreferrer"
                    style="display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;font-weight:700;font-size:.875rem;padding:.55rem 1.35rem;border-radius:.6rem;text-decoration:none;transition:all .22s;box-shadow:0 3px 12px rgba(37,211,102,.3);letter-spacing:.02em;"
                    onmouseover="this.style.background='#1ebe5d';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='#25D366';this.style.transform='translateY(0)'">
                     <svg style="width:18px;height:18px;fill:#fff;flex-shrink:0;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    <span>Click Me &nbsp;7250915077</span>
+                    <span>Click Me &nbsp;7004070520</span>
                 </a>
             </div>
 
@@ -986,73 +1026,114 @@
 </main>
 
 <!-- ══════════════════════ FOOTER ══════════════════════ -->
-<footer style="background:linear-gradient(135deg, var(--brand) 0%, #0f2310 100%);padding:52px 24px 36px;margin-top:2rem;">
-    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.35),transparent);margin-bottom:40px;"></div>
-    <div style="max-width:1100px;margin:0 auto;">
-        <div style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:flex-start;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:24px;flex-wrap:wrap;">
+<footer style="
+    background: linear-gradient(160deg, #0f2310 0%, var(--brand) 55%, #142814 100%);
+    padding: 0;
+    margin-top: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 -4px 32px rgba(0,0,0,.22);
+">
+    <!-- Subtle texture overlay -->
+    <div style="position:absolute;inset:0;pointer-events:none;opacity:.03;background-image:url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23fff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Cpath d=\'M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z\'/%3E%3C/g%3E%3C/svg%3E');"></div>
 
+    <!-- Gold top accent line -->
+    <div style="height:2px;background:linear-gradient(90deg,transparent 0%,rgba(200,168,75,.18) 15%,rgba(200,168,75,.55) 40%,rgba(232,208,138,.75) 50%,rgba(200,168,75,.55) 60%,rgba(200,168,75,.18) 85%,transparent 100%);"></div>
+
+    <div style="max-width:1100px;margin:0 auto;padding:52px 28px 0;">
+
+        <!-- Main footer grid -->
+        <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);">
+
+            <!-- Brand column -->
             <div>
-                <div style="font-family:var(--ff);font-size:1.5rem;font-weight:700;font-style:italic;color:#fff;margin-bottom:7px;letter-spacing:-.01em;" data-hi="Aushadhiyog · औषधियोग" data-en="Aushadhiyog · औषधियोग">Aushadhiyog · औषधियोग</div>
-                <div style="font-size:.78rem;color:rgba(200,168,75,.7);font-weight:600;letter-spacing:.08em;text-transform:uppercase;" data-hi="झारखंड से, आयुर्वेद के लिए" data-en="From Jharkhand, for Ayurveda">झारखंड से, आयुर्वेद के लिए</div>
-                <div style="font-size:.77rem;color:rgba(255,255,255,.5);font-weight:400;margin-top:7px;font-family:var(--fh);line-height:1.5;">यह पहल किसानों के साथ पारदर्शिता, निष्पक्ष मूल्य और दीर्घकालीन साझेदारी पर आधारित है।</div>
+                <div style="font-family:var(--ff);font-size:1.65rem;font-weight:700;font-style:italic;color:#fff;margin-bottom:6px;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.3);"
+                     data-hi="Aushadhiyog · औषधियोग" data-en="Aushadhiyog · औषधियोग">Aushadhiyog · औषधियोग</div>
+                <div style="font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;"
+                     data-hi="झारखंड से, आयुर्वेद के लिए" data-en="From Jharkhand, for Ayurveda">FROM JHARKHAND, FOR AYURVEDA</div>
+                <div style="font-size:.8rem;color:rgba(255,255,255,.48);font-weight:400;font-family:var(--fh);line-height:1.7;max-width:280px;">यह पहल किसानों के साथ पारदर्शिता, निष्पक्ष मूल्य और दीर्घकालीन साझेदारी पर आधारित है।</div>
             </div>
 
-            <div style="display:flex;gap:52px;flex-wrap:wrap;align-items:flex-start;">
-                <div>
-                    <div style="font-size:.68rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;">Quick Links</div>
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                        <a href="http://aushadhiyog.com/" target="_blank"
-                           style="font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;transition:color .2s;letter-spacing:.02em;"
-                           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"
-                           data-hi="मुख्य वेबसाइट" data-en="Main Website">मुख्य वेबसाइट</a>
-                        <a href="http://aushadhiyog.com/#how" target="_blank"
-                           style="font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;transition:color .2s;letter-spacing:.02em;"
-                           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"
-                           data-hi="हमारे बारे में" data-en="About Us">हमारे बारे में</a>
-                        <a href="http://aushadhiyog.com/#crops" target="_blank"
-                           style="font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;transition:color .2s;letter-spacing:.02em;"
-                           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"
-                           data-hi="फसलें" data-en="Crops">फसलें</a>
-                        <!-- TERMS LINK — replace YOUR_TERMS_URL with actual link -->
-                        <a href="YOUR_TERMS_URL_HERE" target="_blank"
-                           style="font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;transition:color .2s;letter-spacing:.02em;"
-                           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"
-                           data-hi="नियम एवं शर्तें" data-en="Terms & Conditions">नियम एवं शर्तें</a>
-                        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);">
-                            <div style="font-size:.78rem;color:rgba(255,255,255,.55);font-weight:600;font-family:var(--fh);">Aushadhiyog (कृषि उद्यमिता इकाई)</div>
-                            <div style="font-size:.73rem;color:rgba(255,255,255,.35);font-weight:400;margin-top:3px;">(Registered as Private Limited Company)</div>
-                        </div>
-                    </div>
+            <!-- Quick Links column — reordered: About Us, Main Website, Privacy Policy, T&C -->
+            <div>
+                <div style="font-size:.63rem;font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(200,168,75,.2);">Quick Links</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <a href="http://aushadhiyog.com/#how" target="_blank"
+                       style="font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:all .2s;letter-spacing:.02em;display:flex;align-items:center;gap:7px;"
+                       onmouseover="this.style.color='#fff';this.querySelector('span.arr').style.opacity='1';this.querySelector('span.arr').style.transform='translateX(3px)'"
+                       onmouseout="this.style.color='rgba(255,255,255,.62)';this.querySelector('span.arr').style.opacity='0';this.querySelector('span.arr').style.transform='translateX(0)'"
+                       data-hi="हमारे बारे में" data-en="About Us">
+                       <span class="arr" style="opacity:0;transition:all .2s;transform:translateX(0);color:var(--gold);font-size:.7rem;">›</span>About Us
+                    </a>
+                    <a href="http://aushadhiyog.com/" target="_blank"
+                       style="font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:all .2s;letter-spacing:.02em;display:flex;align-items:center;gap:7px;"
+                       onmouseover="this.style.color='#fff';this.querySelector('span.arr').style.opacity='1';this.querySelector('span.arr').style.transform='translateX(3px)'"
+                       onmouseout="this.style.color='rgba(255,255,255,.62)';this.querySelector('span.arr').style.opacity='0';this.querySelector('span.arr').style.transform='translateX(0)'"
+                       data-hi="मुख्य वेबसाइट" data-en="Main Website">
+                       <span class="arr" style="opacity:0;transition:all .2s;transform:translateX(0);color:var(--gold);font-size:.7rem;">›</span>Main Website
+                    </a>
+                    <!-- Privacy Policy — add your actual URL below -->
+                    <a href="policy.html" onclick="sessionStorage.setItem('fromStep4','1')"
+                       style="font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:all .2s;letter-spacing:.02em;display:flex;align-items:center;gap:7px;"
+                       onmouseover="this.style.color='#fff';this.querySelector('span.arr').style.opacity='1';this.querySelector('span.arr').style.transform='translateX(3px)'"
+                       onmouseout="this.style.color='rgba(255,255,255,.62)';this.querySelector('span.arr').style.opacity='0';this.querySelector('span.arr').style.transform='translateX(0)'"
+                       data-hi="गोपनीयता नीति" data-en="Privacy Policy">
+                       <span class="arr" style="opacity:0;transition:all .2s;transform:translateX(0);color:var(--gold);font-size:.7rem;">›</span>Privacy Policy
+                    </a>
+                    <!-- Terms & Conditions — replace YOUR_TERMS_URL with actual link -->
+                    <a href="terms.html" onclick="sessionStorage.setItem('fromStep4','1')"
+                       style="font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:all .2s;letter-spacing:.02em;display:flex;align-items:center;gap:7px;"
+                       onmouseover="this.style.color='#fff';this.querySelector('span.arr').style.opacity='1';this.querySelector('span.arr').style.transform='translateX(3px)'"
+                       onmouseout="this.style.color='rgba(255,255,255,.62)';this.querySelector('span.arr').style.opacity='0';this.querySelector('span.arr').style.transform='translateX(0)'"
+                       data-hi="नियम एवं शर्तें" data-en="Terms &amp; Conditions">
+                       <span class="arr" style="opacity:0;transition:all .2s;transform:translateX(0);color:var(--gold);font-size:.7rem;">›</span>Terms &amp; Conditions
+                    </a>
                 </div>
+            </div>
 
-                <div>
-                    <div style="font-size:.68rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;">Contact Us</div>
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                        <a href="tel:+917250915077"
-                           style="display:flex;align-items:center;gap:7px;font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;transition:color .2s;"
-                           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">
-                            <svg style="width:13px;height:13px;stroke:currentColor;fill:none;flex-shrink:0;" viewBox="0 0 24 24">
+            <!-- Contact column -->
+            <div>
+                <div style="font-size:.63rem;font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(200,168,75,.2);">Contact Us</div>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    <a href="tel:+917004070520"
+                       style="display:flex;align-items:center;gap:10px;font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:color .2s;"
+                       onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.62)'">
+                        <span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(200,168,75,.12);border:1px solid rgba(200,168,75,.2);flex-shrink:0;">
+                            <svg style="width:12px;height:12px;stroke:var(--gold);fill:none;" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                             </svg>
-                            7250915077
-                        </a>
-                        <a href="mailto:aushadhiyog@gmail.com" onclick="handleEmailClick(event,'aushadhiyog@gmail.com')"
-                           style="display:flex;align-items:center;gap:7px;font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;transition:color .2s;"
-                           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">
-                            <svg style="width:13px;height:13px;stroke:currentColor;fill:none;flex-shrink:0;" viewBox="0 0 24 24">
+                        </span>
+                        7004070520
+                    </a>
+                    <a href="mailto:aushadhiyog@gmail.com" onclick="handleEmailClick(event,'aushadhiyog@gmail.com')"
+                       style="display:flex;align-items:center;gap:10px;font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:color .2s;"
+                       onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.62)'">
+                        <span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(200,168,75,.12);border:1px solid rgba(200,168,75,.2);flex-shrink:0;">
+                            <svg style="width:12px;height:12px;stroke:var(--gold);fill:none;" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
-                            aushadhiyog@gmail.com
-                        </a>
+                        </span>
+                        aushadhiyog@gmail.com
+                    </a>
+                    <!-- Company badge below email -->
+                    <div style="margin-top:10px;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(200,168,75,.2);border-radius:8px;">
+                        <div style="font-size:.75rem;color:rgba(255,255,255,.62);font-weight:600;font-family:var(--fh);">Aushadhiyog (कृषि उद्यमिता इकाई)</div>
+                        <div style="font-size:.68rem;color:rgba(255,255,255,.3);font-weight:400;margin-top:3px;font-style:italic;">(Registered as Private Limited Company)</div>
                     </div>
                 </div>
             </div>
+
+        </div><!-- /grid -->
+
+        <!-- Bottom bar -->
+        <div style="display:flex;justify-content:center;align-items:center;padding:20px 0 24px;gap:8px;font-size:.68rem;color:rgba(255,255,255,.22);letter-spacing:.04em;text-align:center;">
+            <span data-hi="झारखंड की मिट्टी से आपकी दवाई तक। © 2025 Aushadhiyog Platform Pvt. Ltd." data-en="From Jharkhand's soil to your pharmacy shelf. © 2025 Aushadhiyog Platform Pvt. Ltd.">From Jharkhand's soil to your pharmacy shelf. &nbsp;©&nbsp;2025 Aushadhiyog Platform Pvt. Ltd.</span>
         </div>
 
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.7rem;color:rgba(255,255,255,.2);letter-spacing:.02em;">
-            <span data-hi="झारखंड की मिट्टी से आपकी दवाई तक। © 2025 Aushadhiyog Platform Pvt. Ltd." data-en="From Jharkhand's soil to your pharmacy shelf. © 2025 Aushadhiyog Platform Pvt. Ltd.">झारखंड की मिट्टी से आपकी दवाई तक। © 2025 Aushadhiyog Platform Pvt. Ltd.</span>
-        </div>
-    </div>
+    </div><!-- /max-width -->
+
+    <!-- Bottom gold accent line -->
+    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.25),transparent);"></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1207,6 +1288,20 @@ function checkAllStepsDots() {
 }
 
 // Next/Prev button logic is handled by app.js — no duplicate listener needed here.
+
+// ── Policy/Terms se wapas aane par Step 4 pe jump ──
+if (window.location.hash === '#step4') {
+    document.addEventListener('DOMContentLoaded', function() {
+        var modal = document.getElementById('langModal');
+        if (modal) modal.style.display = 'none';
+        setTimeout(function() {
+            if (typeof jumpToStep === 'function') {
+                jumpToStep(4);
+                history.replaceState(null, '', window.location.pathname);
+            }
+        }, 150);
+    });
+}
 </script>
 </body>
 </html>
