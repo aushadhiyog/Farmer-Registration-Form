@@ -3,8 +3,8 @@
 // ==========================================
 const CONFIG = {
     telegramBotToken: '',
-    telegramChatId: '-1003840610447'
- // ⬇️ APNA SUPABASE URL AUR KEY YAHAN DALO
+    telegramChatId: '-1003840610447',
+    // ⬇️ APNA SUPABASE URL AUR KEY YAHAN DALO
     supabaseUrl: 'https://yswvzollytzwfrzqodbp.supabase.co',
     supabaseKey: ''
 };
@@ -1195,4 +1195,3 @@ function showNotification(message, type = 'info') {
         setTimeout(() => { if (document.body.contains(notification)) document.body.removeChild(notification); }, 300);
     }, 5000);
 }
-
