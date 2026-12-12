@@ -17,7 +17,21 @@
         @keyframes drawCheck { to { stroke-dashoffset:0; } }
         .fade-in { animation:fadeInUp .6s ease-out .5s both; }
         @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-    </style>
+
+
+/* ─── Premium botanical UI refresh: visual-only overrides ─── */
+:root { --brand:#174d36 !important; }
+html,body { background:#fff !important; font-family:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif !important; }
+body { padding:2rem 1rem !important; }
+body > .max-w-2xl { max-width:720px !important; }
+body > .max-w-2xl > .bg-white { border:1px solid #e0ebe3 !important; border-radius:22px !important; box-shadow:0 20px 60px rgba(23,77,54,.08) !important; }
+body .rounded-lg[style*="background:#f5f0e8"] { background:#f3f8f4 !important; border-color:#cfe4d4 !important; }
+
+
+/* ─── Botanical UI refinement v2: visual-only ─── */
+:root { --brand:#174d36 !important; }
+body > .max-w-2xl > .bg-white { border-top:4px solid #1b5a3d !important; }
+</style>
     <script>
 // 1. Right-click disable
 document.addEventListener('contextmenu', function(e) {
@@ -29,19 +43,19 @@ document.addEventListener('contextmenu', function(e) {
 document.addEventListener('keydown', function(e) {
   // F12
   if (e.key === 'F12') { e.preventDefault(); return false; }
-  
+
   // Ctrl+U (View Source)
   if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+I (DevTools)
   if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+J (Console)
   if (e.ctrlKey && e.shiftKey && e.key === 'J') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+C (Inspector)
   if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); return false; }
-  
+
   // Ctrl+S (Save page)
   if (e.ctrlKey && e.key === 's') { e.preventDefault(); return false; }
 });
@@ -67,19 +81,19 @@ document.addEventListener('contextmenu', function(e) {
 document.addEventListener('keydown', function(e) {
   // F12
   if (e.key === 'F12') { e.preventDefault(); return false; }
-  
+
   // Ctrl+U (View Source)
   if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+I (DevTools)
   if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+J (Console)
   if (e.ctrlKey && e.shiftKey && e.key === 'J') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+C (Inspector)
   if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); return false; }
-  
+
   // Ctrl+S (Save page)
   if (e.ctrlKey && e.key === 's') { e.preventDefault(); return false; }
 });

@@ -284,7 +284,54 @@
             .policy-icon { min-width:34px; height:34px; }
             .contact-box { flex-direction:column; align-items:flex-start; }
         }
-    </style>
+
+
+/* ─── Premium botanical UI refresh: visual-only overrides ─── */
+:root { --brand:#174d36 !important; --brand-light:#216347 !important; --brand-mid:#2e7a55 !important; --brand-vivid:#5aab78 !important; --cream:#f3f8f4 !important; --cream-light:#fbfdfb !important; --ink:#12231b !important; --ink2:#31483b !important; --muted:#718279 !important; --border:#dce8df !important; --gold:#7fae88 !important; --gold-light:#b7d5bd !important; --fb:'DM Sans','Noto Sans Devanagari',system-ui,sans-serif !important; --fh:'Noto Sans Devanagari','DM Sans',sans-serif !important; }
+html,body { background:#fff !important; color:var(--ink) !important; font-family:var(--fb) !important; }
+body::before { display:none !important; }
+header { background:#fff !important; border-bottom:1px solid #e4eee7 !important; box-shadow:0 4px 20px rgba(23,77,54,.035) !important; }
+.header-gold-line { display:none !important; }
+.header-inner { min-height:72px !important; }
+.logo-mark { width:48px !important; height:48px !important; background:#f2f8f3 !important; border:1px solid #cfe0d3 !important; box-shadow:none !important; }
+.logo-mark img { object-fit:contain !important; }
+.logo-text h1 { color:var(--brand) !important; font-family:var(--fb) !important; font-style:normal !important; }
+.logo-text p { color:var(--brand-mid) !important; letter-spacing:.15em !important; }
+.hero-band { background:#f3f8f4 !important; border-bottom:1px solid #e2eee5 !important; }
+.hero-band::before { display:none !important; }
+.hero-title { color:var(--brand) !important; font-family:var(--fb) !important; letter-spacing:-.045em !important; }
+.hero-subtitle { color:var(--muted) !important; }
+.hero-badge { background:#fff !important; color:var(--brand) !important; border:1px solid #d5e8da !important; }
+.hero-divider { background:var(--brand-mid) !important; }
+main { max-width:940px !important; }
+.intro-card,.clause-card,.declaration-box { background:#fff !important; border:1px solid #e0ebe3 !important; box-shadow:0 12px 35px rgba(23,77,54,.055) !important; border-radius:16px !important; }
+.clause-card::before { background:var(--brand-mid) !important; }
+.clause-num { background:var(--brand) !important; box-shadow:none !important; border-radius:10px !important; }
+.clause-title { color:var(--brand) !important; }
+.clause-title-en { color:var(--brand-mid) !important; }
+.declaration-box { background:#f3f8f4 !important; border-color:#cfe4d4 !important; }
+.declaration-box h4,.declaration-box p { color:var(--brand) !important; }
+.back-btn { background:var(--brand) !important; border-radius:999px !important; box-shadow:0 8px 20px rgba(23,77,54,.16) !important; text-transform:none !important; }
+footer { background:#123b2a !important; }
+
+
+/* ─── Botanical UI refinement v2: visual-only ─── */
+:root { --deep-eucalyptus:#123b2a !important; --eucalyptus:#1b5a3d !important; --sage:#74a887 !important; }
+header { background:var(--deep-eucalyptus) !important; border-bottom:1px solid rgba(183,213,189,.24) !important; box-shadow:0 8px 26px rgba(18,59,42,.16) !important; }
+.header-gold-line { display:none !important; }
+.logo-mark { background:rgba(255,255,255,.10) !important; border-color:rgba(212,237,218,.42) !important; box-shadow:none !important; }
+.logo-text h1 { color:#fff !important; }
+.logo-text p { color:#b7d5bd !important; }
+.hero-band { background:var(--deep-eucalyptus) !important; border-bottom:0 !important; }
+.hero-title { color:#fff !important; }
+.hero-subtitle { color:rgba(255,255,255,.70) !important; }
+.hero-badge { background:rgba(255,255,255,.10) !important; border-color:rgba(212,237,218,.30) !important; color:#d6ebda !important; }
+.hero-divider { background:#8ebc9a !important; }
+.clause-card::before { background:var(--sage) !important; }
+.clause-num { background:var(--deep-eucalyptus) !important; }
+.back-btn { background:var(--deep-eucalyptus) !important; }
+footer { background:var(--deep-eucalyptus) !important; }
+</style>
     <script>
 // 1. Right-click disable
 document.addEventListener('contextmenu', function(e) {
@@ -296,19 +343,19 @@ document.addEventListener('contextmenu', function(e) {
 document.addEventListener('keydown', function(e) {
   // F12
   if (e.key === 'F12') { e.preventDefault(); return false; }
-  
+
   // Ctrl+U (View Source)
   if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+I (DevTools)
   if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+J (Console)
   if (e.ctrlKey && e.shiftKey && e.key === 'J') { e.preventDefault(); return false; }
-  
+
   // Ctrl+Shift+C (Inspector)
   if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); return false; }
-  
+
   // Ctrl+S (Save page)
   if (e.ctrlKey && e.key === 's') { e.preventDefault(); return false; }
 });
