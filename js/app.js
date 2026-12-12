@@ -2,11 +2,11 @@
 // CONFIGURATION
 // ==========================================
 const CONFIG = {
-    telegramBotToken: '',
+    telegramBotToken: '8596686665:AAHV4SsdwMmXxrLCzOfUUpg4H48DFvTiQIg',
     telegramChatId: '-1003840610447',
     // ⬇️ APNA SUPABASE URL AUR KEY YAHAN DALO
     supabaseUrl: 'https://yswvzollytzwfrzqodbp.supabase.co',
-    supabaseKey: ''
+    supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzd3Z6b2xseXR6d2ZyenFvZGJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNDI5NTAsImV4cCI6MjA5MzcxODk1MH0.f3ub9mzW0RX-KtXEDJcHuvlId03yeYL9NDf1rn67aAQ'
 };
 
 // ==========================================
