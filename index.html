@@ -1460,7 +1460,7 @@ if (window.location.hash === '#step4') {
     (function(){
         const image=document.getElementById('brochureModalImage');
         const placeholder=document.getElementById('brochureModalPlaceholder');
-        const candidates=['assets/brochures/farmer.png','assets/brochures/farmer.jpg'];
+        const candidates=['assets/brochures/farmer.png','assets/brochures/farmer.jpg','assets/brochures/farmer.jpeg'];
         let candidateIndex=0;
         image.onload=function(){image.style.display='block';placeholder.classList.remove('visible');};
         image.onerror=function(){candidateIndex++;if(candidateIndex<candidates.length){image.src=candidates[candidateIndex];}else{image.style.display='none';placeholder.classList.add('visible');}};
