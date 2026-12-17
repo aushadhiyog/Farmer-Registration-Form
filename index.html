@@ -1197,6 +1197,10 @@ setInterval(function() {
                        data-hi="हमारे बारे में" data-en="About Us">
                        <span class="arr" style="opacity:0;transition:all .2s;transform:translateX(0);color:var(--gold);font-size:.7rem;">›</span>About Us
                     </a>
+                    <a href="#brochure" onclick="openBrochureModal(event)"
+                       style="font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:all .2s;letter-spacing:.02em;display:flex;align-items:center;gap:7px;"
+                       onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.62)'"
+                       data-hi="ब्रोशर" data-en="Brochure">Brochure</a>
                     <a href="http://aushadhiyog.com/" target="_blank"
                        style="font-size:.82rem;color:rgba(255,255,255,.62);text-decoration:none;font-weight:500;transition:all .2s;letter-spacing:.02em;display:flex;align-items:center;gap:7px;"
                        onmouseover="this.style.color='#fff';this.querySelector('span.arr').style.opacity='1';this.querySelector('span.arr').style.transform='translateX(3px)'"
@@ -1434,6 +1438,36 @@ if (window.location.hash === '#step4') {
         }, 150);
     });
 }
+</script>
+<style>
+    .brochure-lightbox{display:none;position:fixed;inset:0;z-index:100000;box-sizing:border-box;padding:4vh 4vw;background:rgba(0,0,0,.88);align-items:center;justify-content:center;}
+    .brochure-lightbox.open{display:flex;}
+    .brochure-lightbox-content{max-width:92vw;max-height:90vh;display:flex;align-items:center;justify-content:center;}
+    .brochure-lightbox img{display:block;max-width:92vw;max-height:90vh;width:auto;height:auto;object-fit:contain;box-shadow:0 18px 70px rgba(0,0,0,.5);}
+    .brochure-lightbox-placeholder{display:none;max-width:80vw;padding:1.25rem;color:#fff;text-align:center;font:500 1rem/1.6 sans-serif;background:#17221d;border:1px solid rgba(255,255,255,.2);border-radius:8px;}
+    .brochure-lightbox-placeholder.visible{display:block;}
+    .brochure-lightbox-close{position:fixed;top:2vh;right:2vw;width:42px;height:42px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;}
+    @media(max-width:600px){.brochure-lightbox{padding:5vh 3vw;}.brochure-lightbox img{max-width:94vw;max-height:86vh;}}
+</style>
+<div id="brochureModal" class="brochure-lightbox" role="dialog" aria-modal="true" aria-label="Farmer brochure preview" aria-hidden="true" onclick="if(event.target===this)closeBrochureModal()">
+    <button id="brochureModalClose" class="brochure-lightbox-close" type="button" aria-label="Close brochure" onclick="closeBrochureModal()">&times;</button>
+    <div class="brochure-lightbox-content" onclick="event.stopPropagation()">
+        <img id="brochureModalImage" src="assets/brochures/farmer.png" alt="Farmer Registration Form brochure">
+        <div id="brochureModalPlaceholder" class="brochure-lightbox-placeholder">Brochure image not uploaded yet. Add <strong>farmer.png</strong> or <strong>farmer.jpg</strong> to <code>assets/brochures/</code>.</div>
+    </div>
+</div>
+<script>
+    (function(){
+        const image=document.getElementById('brochureModalImage');
+        const placeholder=document.getElementById('brochureModalPlaceholder');
+        const candidates=['assets/brochures/farmer.png','assets/brochures/farmer.jpg'];
+        let candidateIndex=0;
+        image.onload=function(){image.style.display='block';placeholder.classList.remove('visible');};
+        image.onerror=function(){candidateIndex++;if(candidateIndex<candidates.length){image.src=candidates[candidateIndex];}else{image.style.display='none';placeholder.classList.add('visible');}};
+        window.openBrochureModal=function(event){if(event)event.preventDefault();document.getElementById('brochureModal').classList.add('open');document.getElementById('brochureModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.addEventListener('keydown',brochureEscapeHandler);document.getElementById('brochureModalClose').focus();};
+        window.closeBrochureModal=function(){const modal=document.getElementById('brochureModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';document.removeEventListener('keydown',brochureEscapeHandler);};
+        function brochureEscapeHandler(event){if(event.key==='Escape')window.closeBrochureModal();}
+    })();
 </script>
 </body>
 </html>
