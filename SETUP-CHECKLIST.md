@@ -39,33 +39,18 @@ web3formsKey: 'YOUR_ACCESS_KEY_HERE',
 
 ---
 
-### 3️⃣ Telegram Bot Setup (5 minutes)
-- [ ] Telegram me @BotFather search kiya
-- [ ] `/newbot` command bheja
-- [ ] Bot ka naam aur username set kiya
-- [ ] Bot Token copy kiya
-- [ ] Apne bot ko message bheja
-- [ ] Chat ID nikala (method 1 ya 2 use karke)
-- [ ] `js/app.js` me lines 14-15 update kiye
+### 3️⃣ Telegram PDF Delivery (secure setup)
+- [ ] Telegram me @BotFather se bot token banaya ya purana exposed token revoke karke naya token liya
+- [ ] Bot ko intended Telegram group me add kiya aur document bhejne ki permission di
+- [ ] Group ka `TELEGRAM_CHAT_ID` hasil kiya
+- [ ] Supabase Dashboard → `aushadhiyog's Buyer Project` → Edge Functions → Secrets me `TELEGRAM_BOT_TOKEN` aur `TELEGRAM_CHAT_ID` set kiye
+- [ ] `registration-pdf` Edge Function deploy hui
 
-**Values to fill:**
-```javascript
-telegramBotToken: 'YOUR_BOT_TOKEN_HERE',
-telegramChatId: 'YOUR_CHAT_ID_HERE',
-```
+**Important:** Dono values Supabase Edge Function Secrets me jaati hain—`js/app.js`, `index.html`, CSS, GitHub Secrets, ya kisi committed file me nahi. Farmer website `TELEGRAM_PDF_ENDPOINT` se shared backend ko call karti hai; ye endpoint URL public ho sakta hai, bot token nahi.
 
-**Chat ID kaise nikale:**
+**Local testing:** Buyer repository root ke ignored `.env.local` file me `TELEGRAM_BOT_TOKEN=...` aur `TELEGRAM_CHAT_ID=...` rakhein. Function ko locally `deno run --allow-env --allow-net --env-file=.env.local supabase/functions/registration-pdf/index.ts` se start kiya ja sakta hai. Local frontend test ke liye `js/app.js` me `TELEGRAM_PDF_ENDPOINT` ko local function URL par temporarily point karein; ise commit na karein.
 
-Method 1 (Easy):
-1. Telegram me `@userinfobot` search karo
-2. `/start` bhejo
-3. Chat ID mil jayega
-
-Method 2 (API):
-1. Browser me ye URL kholo (apna bot token daalo):
-   `https://api.telegram.org/botYOUR_BOT_TOKEN/getUpdates`
-2. Response me `"chat":{"id":123456}` dhundo
-3. Wahi tumhara Chat ID hai
+**Chat ID:** Bot ko group me add karke ek test message bhejein; Bot API `getUpdates` se group chat ka numeric ID dekhein. Token ko browser URL, source code, ya chat me paste na karein.
 
 ---
 

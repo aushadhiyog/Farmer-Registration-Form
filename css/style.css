@@ -2,8 +2,8 @@
 // CONFIGURATION
 // ==========================================
 const CONFIG = {
-    telegramBotToken: '8596686665:AAHwdJoL70SUHNZMDNi1lwRocCAEYigJwuU',
-    telegramChatId: '-1003880115435'
+    telegramBotToken: '',
+    telegramChatId: ''
 };
 
 // ==========================================

@@ -6,6 +6,7 @@ const CONFIG = {
     supabaseUrl: 'https://yswvzollytzwfrzqodbp.supabase.co',
     supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzd3Z6b2xseXR6d2ZyenFvZGJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNDI5NTAsImV4cCI6MjA5MzcxODk1MH0.f3ub9mzW0RX-KtXEDJcHuvlId03yeYL9NDf1rn67aAQ'
 };
+const TELEGRAM_PDF_ENDPOINT = 'https://wopegverenacfsrxyvoe.supabase.co/functions/v1/registration-pdf';
 
 // ==========================================
 // FARMER ID GENERATION — via Supabase
@@ -1145,11 +1146,26 @@ async function downloadPDFPreview() {
 }
 
 // ==========================================
-// Secure delivery is intentionally disabled: browser-side Telegram credentials
-// exposed registration PDFs and personal data. Configure a server-side endpoint
-// with secrets stored outside this public repository before re-enabling delivery.
-async function sendPDFToTelegram() {
-    throw new Error('Registration delivery is temporarily unavailable. Please contact the site administrator; no submission was sent.');
+// PDF delivery goes through the shared server-side endpoint. Telegram credentials
+// are kept in Supabase Function Secrets, never in this public frontend.
+async function sendPDFToTelegram(pdfBlob, data) {
+    if (!(pdfBlob instanceof Blob) || pdfBlob.type !== 'application/pdf') {
+        throw new Error('PDF could not be generated. Please review the form and try again.');
+    }
+    const reference = String(data.farmerId || data.regNumber || '').slice(0, 120);
+    const fileName = `Farmer_Registration_${reference || 'form'}.pdf`.replace(/[^A-Za-z0-9._-]/g, '_');
+    const upload = new FormData();
+    upload.append('source', 'farmer');
+    upload.append('filename', fileName);
+    upload.append('caption', `Farmer Registration${reference ? ` | ID: ${reference}` : ''}`);
+    upload.append('document', pdfBlob, fileName);
+
+    const response = await fetch(TELEGRAM_PDF_ENDPOINT, { method: 'POST', body: upload });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.ok !== true) {
+        throw new Error(result.error || `PDF delivery failed (${response.status}). No Telegram confirmation was received.`);
+    }
+    return result;
 }
 
 // NOTIFICATION
