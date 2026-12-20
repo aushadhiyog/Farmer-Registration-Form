@@ -1,0 +1,22 @@
+/* Shared responsive brochure and assets viewer. */
+.asset-brochure-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,36px);background:rgba(12,20,16,.76);backdrop-filter:blur(5px)}
+.asset-brochure-modal.open{display:flex}
+.asset-brochure-dialog{position:relative;display:flex;flex-direction:column;width:min(1120px,100%);height:min(92vh,920px);overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.asset-brochure-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px;border-bottom:1px solid #e7ebe8}
+.asset-brochure-heading{margin:0;color:#1e342a;font:600 20px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em}
+.asset-brochure-close{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #dfe5e1;border-radius:50%;background:#fff;color:#24382e;font-size:24px;line-height:1;cursor:pointer}
+.asset-brochure-close:hover{background:#f4f7f4}
+.asset-brochure-status{margin:0;padding:22px;color:#637168;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.asset-brochure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-content:start;gap:16px;overflow:auto;padding:18px;background:#f7f8f7}
+.asset-brochure-card{min-width:0;overflow:hidden;border:1px solid #e2e7e3;border-radius:8px;background:#fff}
+.asset-brochure-card-title{display:block;overflow:hidden;padding:11px 13px;color:#35483d;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.asset-brochure-preview{display:flex;align-items:center;justify-content:center;min-height:180px;max-height:440px;overflow:hidden;background:#eef1ee}
+.asset-brochure-preview img{display:block;max-width:100%;max-height:440px;object-fit:contain}
+.asset-brochure-preview iframe{display:block;width:100%;height:420px;border:0;background:#fff}
+.asset-brochure-preview video{display:block;width:100%;max-height:420px;background:#111}
+.asset-brochure-preview audio{width:calc(100% - 28px);margin:24px 14px}
+.asset-brochure-filetype{color:#617168;font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.asset-brochure-actions{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:1px solid #edf0ed}
+.asset-brochure-actions a{padding:7px 10px;border:1px solid #dce4de;border-radius:4px;color:#315542;font:600 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none}
+.asset-brochure-actions a:hover{background:#f2f6f3}
+@media(max-width:600px){.asset-brochure-modal{padding:0}.asset-brochure-dialog{width:100%;height:100%;max-height:100dvh;border:0;border-radius:0}.asset-brochure-header{padding:13px 15px}.asset-brochure-heading{font-size:17px}.asset-brochure-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.asset-brochure-preview iframe{height:58vh}.asset-brochure-preview img{max-height:65vh}}
