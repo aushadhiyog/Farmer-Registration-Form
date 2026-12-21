@@ -27,6 +27,15 @@ function jsonResponse(body: Record<string, unknown>, status: number, origin: str
 const validText = (value: unknown, max: number): value is string =>
   typeof value === "string" && value.trim().length > 0 && value.length <= max;
 
+function registrationNameCode(name: string): string {
+  const segments = new Intl.Segmenter("en", { granularity: "grapheme" }).segment(name.normalize("NFC"));
+  return Array.from(segments, ({ segment }) => segment)
+    .filter((segment) => /\p{L}/u.test(segment))
+    .slice(0, 5)
+    .join("")
+    .toUpperCase();
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
@@ -66,6 +75,9 @@ Deno.serve(async (req: Request) => {
   if (!validText(record.fullName, 160) || !validText(record.phone, 40) || !validText(record.block, 120)) {
     return jsonResponse({ error: "Please complete the required name, phone, and block fields." }, 400, origin);
   }
+  const nameCode = registrationNameCode(record.fullName);
+  if (!nameCode) return jsonResponse({ error: "The applicant name must contain at least one letter." }, 400, origin);
+  const databasePayload = { ...record, __registration_name_code: nameCode };
 
   try {
     const response = await fetch(`${supabaseUrl}/rest/v1/rpc/register_agri_registration`, {
@@ -75,7 +87,7 @@ Deno.serve(async (req: Request) => {
         Authorization: `Bearer ${serviceKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ p_request_key: requestKey, p_source: source, p_payload: payload }),
+      body: JSON.stringify({ p_request_key: requestKey, p_source: source, p_payload: databasePayload }),
       signal: AbortSignal.timeout(20_000),
     });
     const result = await response.json().catch(() => null);

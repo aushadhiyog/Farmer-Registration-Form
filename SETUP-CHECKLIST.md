@@ -42,9 +42,12 @@ web3formsKey: 'YOUR_ACCESS_KEY_HERE',
 ### Supabase Registration Storage (Aushadhi Yog Org)
 - [ ] In the Aushadhi Yog Supabase project (`yswvzollytzwfrzqodbp`), apply `supabase/migrations/20261221_farmer_collector_submissions.sql` once
 - [ ] Apply `supabase/migrations/20261221_legacy_farmer_registrations_rls.sql` to enable RLS and revoke public client access to the legacy ID ledger
-- [ ] Deploy `supabase/functions/registration-submit/index.ts` as the `registration-submit` Edge Function with JWT verification enabled
+- [ ] Apply `supabase/migrations/20261221_financial_year_registration_ids.sql` once to this shared project (do not apply separately per repo)
+- [ ] Deploy the updated `supabase/functions/registration-submit/index.ts` as `registration-submit` with JWT verification enabled
 - [ ] Confirm the completed form appears in `public.agri_registration_intakes`; it stores the form payload and server-issued registration ID
 - [ ] Keep this table service-role-only; do not add public read/write policies
+
+**New IDs:** Farmer: `VA/FR/<first 5 letters of farmer name>/26-27/0016`; Collector: `VA/CR/<first 5 letters of applicant name>/26-27/0017` (examples if Farmer submits first). The prefixes distinguish forms, while one atomic sequence is shared across both forms per financial year. Existing IDs are not rewritten; current FY continues after `0015`.
 
 The website first registers the form with this project, then generates the PDF using the returned ID. The `registration-pdf` sender also runs in this same project so it uses this project's Telegram secrets.
 
