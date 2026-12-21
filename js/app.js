@@ -6,7 +6,7 @@ const CONFIG = {
     supabaseUrl: 'https://yswvzollytzwfrzqodbp.supabase.co',
     supabaseKey: 'sb_publishable_GIPtWEENHlqjTmFWs5MDBA_xxD4QHqs'
 };
-const TELEGRAM_PDF_ENDPOINT = 'https://wopegverenacfsrxyvoe.supabase.co/functions/v1/registration-pdf';
+const TELEGRAM_PDF_ENDPOINT = `${CONFIG.supabaseUrl}/functions/v1/registration-pdf`;
 
 // REGISTRATION STORAGE — via the Aushadhi Yog Supabase project
 // ==========================================
@@ -1212,6 +1212,10 @@ async function sendPDFToTelegram(pdfBlob, data) {
 
     const response = await fetch(TELEGRAM_PDF_ENDPOINT, {
         method: 'POST',
+        headers: {
+            apikey: CONFIG.supabaseKey,
+            Authorization: `Bearer ${CONFIG.supabaseKey}`
+        },
         body: upload,
         signal: AbortSignal.timeout(30000)
     });

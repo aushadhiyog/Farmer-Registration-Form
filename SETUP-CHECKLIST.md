@@ -46,18 +46,18 @@ web3formsKey: 'YOUR_ACCESS_KEY_HERE',
 - [ ] Confirm the completed form appears in `public.agri_registration_intakes`; it stores the form payload and server-issued registration ID
 - [ ] Keep this table service-role-only; do not add public read/write policies
 
-The website first registers the form with this project, then generates the PDF using the returned ID. Telegram delivery still uses the existing shared `registration-pdf` endpoint configured below.
+The website first registers the form with this project, then generates the PDF using the returned ID. The `registration-pdf` sender also runs in this same project so it uses this project's Telegram secrets.
 
 ### 3️⃣ Telegram PDF Delivery (secure setup)
 - [ ] Telegram me @BotFather se bot token banaya ya purana exposed token revoke karke naya token liya
 - [ ] Bot ko intended Telegram group me add kiya aur document bhejne ki permission di
 - [ ] Group ka `TELEGRAM_CHAT_ID` hasil kiya
-- [ ] Supabase Dashboard → `aushadhiyog's Buyer Project` → Edge Functions → Secrets me `TELEGRAM_BOT_TOKEN` aur `TELEGRAM_CHAT_ID` set kiye
-- [ ] `registration-pdf` Edge Function deploy hui
+- [ ] Supabase Dashboard → Aushadhi Yog Org project (`yswvzollytzwfrzqodbp`) → Edge Functions → Secrets me `TELEGRAM_BOT_TOKEN` aur `TELEGRAM_CHAT_ID` set kiye
+- [ ] Is repo ke `supabase/functions/registration-pdf/index.ts` ko isi Org project me deploy kiya, JWT verification enabled ke saath
 
-**Important:** Dono values Supabase Edge Function Secrets me jaati hain—`js/app.js`, `index.html`, CSS, GitHub Secrets, ya kisi committed file me nahi. Farmer website `TELEGRAM_PDF_ENDPOINT` se shared backend ko call karti hai; ye endpoint URL public ho sakta hai, bot token nahi.
+**Important:** Dono values Aushadhi Yog Org ke Supabase Edge Function Secrets me honi chahiye—`js/app.js`, `index.html`, CSS, GitHub Secrets, ya kisi committed file me nahi. Supabase secrets project-specific hote hain; doosre project (`wopegverenacfsrxyvoe`) me set values yahan apply nahi hoti. Farmer website isi Org project ke `registration-pdf` endpoint ko call karti hai. Endpoint URL aur publishable key public ho sakte hain; bot token nahi.
 
-**Local testing:** Buyer repository root ke ignored `.env.local` file me `TELEGRAM_BOT_TOKEN=...` aur `TELEGRAM_CHAT_ID=...` rakhein. Function ko locally `deno run --allow-env --allow-net --env-file=.env.local supabase/functions/registration-pdf/index.ts` se start kiya ja sakta hai. Local frontend test ke liye `js/app.js` me `TELEGRAM_PDF_ENDPOINT` ko local function URL par temporarily point karein; ise commit na karein.
+**Local testing:** Repo root ke ignored `.env.local` file me `TELEGRAM_BOT_TOKEN=...` aur `TELEGRAM_CHAT_ID=...` rakhein. Function ko Supabase CLI/local Edge Runtime se run karein; secret values ko kabhi commit na karein. Local frontend ka `Origin` `index.ts` ki `ALLOWED_ORIGINS` list me hona chahiye.
 
 **Chat ID:** Bot ko group me add karke ek test message bhejein; Bot API `getUpdates` se group chat ka numeric ID dekhein. Token ko browser URL, source code, ya chat me paste na karein.
 
