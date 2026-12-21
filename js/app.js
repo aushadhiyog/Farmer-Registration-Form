@@ -44,13 +44,41 @@ async function registerSubmission(source, payload) {
             apikey: CONFIG.supabaseKey,
             Authorization: `Bearer ${CONFIG.supabaseKey}`
         },
-        body: JSON.stringify({ requestKey: getPendingRegistrationKey(), source, payload })
+        body: JSON.stringify({ requestKey: getPendingRegistrationKey(), source, payload }),
+        signal: AbortSignal.timeout(30000)
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || result.registered !== true || !result.registrationId || !result.payload) {
         throw new Error(result.error || `Registration failed (${response.status}). Please retry.`);
     }
     return result;
+}
+
+function showSubmissionStatus(message, type = 'info') {
+    const anchor = document.getElementById('reviewPanel');
+    if (!anchor) return;
+    let status = document.getElementById('submissionStatus');
+    if (!status) {
+        status = document.createElement('div');
+        status.id = 'submissionStatus';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        status.style.cssText = 'margin:1rem 0;padding:1rem 1.1rem;border-radius:.65rem;font-weight:600;line-height:1.5;';
+        anchor.insertAdjacentElement('afterend', status);
+    }
+    status.replaceChildren(document.createTextNode(message));
+    status.style.background = type === 'success' ? '#ecfdf5' : type === 'error' ? '#fef2f2' : '#eff6ff';
+    status.style.border = `1px solid ${type === 'success' ? '#86efac' : type === 'error' ? '#fca5a5' : '#93c5fd'}`;
+    status.style.color = type === 'success' ? '#166534' : type === 'error' ? '#991b1b' : '#1e40af';
+    if (type === 'success') {
+        const newButton = document.createElement('button');
+        newButton.type = 'button';
+        newButton.textContent = currentLang === 'hi' ? 'नया पंजीकरण शुरू करें' : 'Start a new registration';
+        newButton.style.cssText = 'display:block;margin-top:.75rem;padding:.55rem .9rem;border:0;border-radius:.45rem;background:#166534;color:#fff;font-weight:700;cursor:pointer;';
+        newButton.addEventListener('click', () => window.location.reload());
+        status.appendChild(document.createElement('br'));
+        status.appendChild(newButton);
+    }
 }
 
 // ==========================================
@@ -416,28 +444,55 @@ function exitReviewMode() {
 
 async function confirmAndSubmit() {
     const btn = document.getElementById('confirmRegBtn');
+    if (!btn || btn.disabled) return;
+    const isHindi = currentLang === 'hi';
+    const text = (en, hi) => isHindi ? hi : en;
+    let stage = 'registration';
+    let farmerId = '';
     btn.disabled = true;
-    btn.innerHTML = '<span class="animate-spin inline-block mr-2">⏳</span> जमा हो रहा है...';
+    btn.innerHTML = `<span class="animate-spin inline-block mr-2">⏳</span> ${text('Saving registration…', 'पंजीकरण सुरक्षित हो रहा है…')}`;
     try {
+        showSubmissionStatus(text('Step 1 of 3: Saving registration securely…', 'चरण 1/3: पंजीकरण सुरक्षित किया जा रहा है…'), 'info');
         const submitted = await registerSubmission('farmer', collectFormData());
-        const farmerId = submitted.registrationId;
+        farmerId = submitted.registrationId;
         const formData = { ...submitted.payload, farmerId };
 
         // Show Farmer ID on the strip (if user comes back to step 1)
         const idDisplay = document.getElementById('farmerIdDisplay');
         if (idDisplay) idDisplay.textContent = farmerId;
 
+        stage = 'pdf';
+        showSubmissionStatus(text(`Registration ${farmerId} saved. Step 2 of 3: Preparing the PDF…`, `पंजीकरण ${farmerId} सुरक्षित है। चरण 2/3: PDF तैयार हो रही है…`), 'info');
+        btn.innerHTML = `<span class="animate-spin inline-block mr-2">⏳</span> ${text('Preparing PDF…', 'PDF तैयार हो रही है…')}`;
         const pdfBlob = await generatePDF(formData);
-        await sendPDFToTelegram(pdfBlob, formData);
+
+        stage = 'telegram';
+        showSubmissionStatus(text(`Registration ${farmerId} saved. Step 3 of 3: Sending PDF to Telegram…`, `पंजीकरण ${farmerId} सुरक्षित है। चरण 3/3: Telegram पर PDF भेजी जा रही है…`), 'info');
+        btn.innerHTML = `<span class="animate-spin inline-block mr-2">⏳</span> ${text('Sending to Telegram…', 'Telegram पर भेजा जा रहा है…')}`;
+        const delivery = await sendPDFToTelegram(pdfBlob, formData);
         clearPendingRegistrationKey();
         try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-        showNotification('✅ पंजीकरण सफलतापूर्वक जमा हो गया!', 'success');
-        setTimeout(() => { window.location.reload(); }, 2500);
+        const messageRef = delivery.message_id ? ` Telegram message ID: ${delivery.message_id}.` : '';
+        showSubmissionStatus(text(`✅ Registration ${farmerId} was saved and Telegram confirmed receipt of the PDF.${messageRef}`, `✅ पंजीकरण ${farmerId} सुरक्षित हुआ और Telegram ने PDF प्राप्त होने की पुष्टि की।${messageRef ? ` Telegram message ID: ${delivery.message_id}.` : ''}`), 'success');
+        btn.disabled = true;
+        btn.textContent = text('✅ Sent to Telegram', '✅ Telegram पर भेज दिया गया');
     } catch (error) {
         console.error('Submission error:', error);
-        showNotification('❌ त्रुटि: ' + error.message, 'error');
+        const detail = error?.message || 'Unknown error';
+        const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+        let message;
+        if (!farmerId) {
+            message = text(`❌ Registration could not be confirmed: ${detail}. Your request key is retained; retry without changing the form.`, `❌ पंजीकरण की पुष्टि नहीं हुई: ${detail}। अनुरोध सुरक्षित है; फॉर्म बदले बिना फिर कोशिश करें।`);
+        } else if (stage === 'pdf') {
+            message = text(`⚠️ Registration ${farmerId} is saved, but PDF preparation failed: ${detail}. Retry with the same form; the same ID will be reused.`, `⚠️ पंजीकरण ${farmerId} सुरक्षित है, लेकिन PDF नहीं बन पाई: ${detail}। उसी फॉर्म से फिर कोशिश करें; वही ID रहेगी।`);
+        } else if (timedOut) {
+            message = text(`⚠️ Registration ${farmerId} is saved, but Telegram did not confirm delivery before timeout. Check the group before retrying to avoid a duplicate PDF.`, `⚠️ पंजीकरण ${farmerId} सुरक्षित है, लेकिन समय पर Telegram की पुष्टि नहीं मिली। डुप्लीकेट से बचने के लिए फिर कोशिश से पहले ग्रुप जांचें।`);
+        } else {
+            message = text(`⚠️ Registration ${farmerId} is saved, but Telegram delivery failed: ${detail}. Keep the form unchanged and retry; the same ID will be reused.`, `⚠️ पंजीकरण ${farmerId} सुरक्षित है, लेकिन Telegram पर PDF नहीं भेजी गई: ${detail}। फॉर्म बदले बिना फिर कोशिश करें; वही ID रहेगी।`);
+        }
+        showSubmissionStatus(message, 'error');
         btn.disabled = false;
-        btn.innerHTML = currentLang === 'hi' ? '✅ पंजीकरण की पुष्टि करें' : '✅ Confirm Registration';
+        btn.textContent = text('↻ Retry submission', '↻ फिर से भेजें');
     }
 }
 
@@ -1155,7 +1210,11 @@ async function sendPDFToTelegram(pdfBlob, data) {
     upload.append('caption', `Farmer Registration${reference ? ` | ID: ${reference}` : ''}`);
     upload.append('document', pdfBlob, fileName);
 
-    const response = await fetch(TELEGRAM_PDF_ENDPOINT, { method: 'POST', body: upload });
+    const response = await fetch(TELEGRAM_PDF_ENDPOINT, {
+        method: 'POST',
+        body: upload,
+        signal: AbortSignal.timeout(30000)
+    });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || result.ok !== true) {
         throw new Error(result.error || `PDF delivery failed (${response.status}). No Telegram confirmation was received.`);
