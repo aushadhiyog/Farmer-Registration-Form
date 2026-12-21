@@ -41,6 +41,7 @@ web3formsKey: 'YOUR_ACCESS_KEY_HERE',
 
 ### Supabase Registration Storage (Aushadhi Yog Org)
 - [ ] In the Aushadhi Yog Supabase project (`yswvzollytzwfrzqodbp`), apply `supabase/migrations/20261221_farmer_collector_submissions.sql` once
+- [ ] Apply `supabase/migrations/20261221_legacy_farmer_registrations_rls.sql` to enable RLS and revoke public client access to the legacy ID ledger
 - [ ] Deploy `supabase/functions/registration-submit/index.ts` as the `registration-submit` Edge Function with JWT verification enabled
 - [ ] Confirm the completed form appears in `public.agri_registration_intakes`; it stores the form payload and server-issued registration ID
 - [ ] Keep this table service-role-only; do not add public read/write policies
