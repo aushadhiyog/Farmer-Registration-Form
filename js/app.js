@@ -4,7 +4,7 @@
 const CONFIG = {
     // ⬇️ APNA SUPABASE URL AUR KEY YAHAN DALO
     supabaseUrl: 'https://yswvzollytzwfrzqodbp.supabase.co',
-    supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzd3Z6b2xseXR6d2ZyenFvZGJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNDI5NTAsImV4cCI6MjA5MzcxODk1MH0.f3ub9mzW0RX-KtXEDJcHuvlId03yeYL9NDf1rn67aAQ'
+    supabaseKey: 'sb_publishable_GIPtWEENHlqjTmFWs5MDBA_xxD4QHqs'
 };
 const TELEGRAM_PDF_ENDPOINT = 'https://wopegverenacfsrxyvoe.supabase.co/functions/v1/registration-pdf';
 
