@@ -8,53 +8,49 @@ const CONFIG = {
 };
 const TELEGRAM_PDF_ENDPOINT = 'https://wopegverenacfsrxyvoe.supabase.co/functions/v1/registration-pdf';
 
+// REGISTRATION STORAGE — via the Aushadhi Yog Supabase project
 // ==========================================
-// FARMER ID GENERATION — via Supabase
-// Format: AUS/**BLOCKNAME**/YEAR/NNNN
-// ==========================================
-async function generateFarmerId(blockName) {
-    const year = new Date().getFullYear();
-    const block = (blockName || 'UNKNOWN').trim().toUpperCase();
+const REGISTRATION_ENDPOINT = `${CONFIG.supabaseUrl}/functions/v1/registration-submit`;
+const REQUEST_KEY_SESSION_KEY = 'aushadiyog_farmer_registration_request_v1';
+let pendingRegistrationKey = null;
 
-    try {
-        // 1. Fetch current max counter for this year
-        const fetchRes = await fetch(
-            `${CONFIG.supabaseUrl}/rest/v1/farmer_registrations?year=eq.${year}&order=counter.desc&limit=1`,
-            {
-                headers: {
-                    'apikey': CONFIG.supabaseKey,
-                    'Authorization': `Bearer ${CONFIG.supabaseKey}`,
-                    'Content-Type': 'application/json'
-                }
-            }
-        );
-        const rows = await fetchRes.json();
-        const lastCounter = rows.length > 0 ? (rows[0].counter || 0) : 0;
-        const newCounter = lastCounter + 1;
-
-        // 2. Format: 0001, 0002, ...
-        const paddedCounter = String(newCounter).padStart(4, '0');
-        const farmerId = `AUS/${block}/${year}/${paddedCounter}`;
-
-        // 3. Save to Supabase
-        await fetch(`${CONFIG.supabaseUrl}/rest/v1/farmer_registrations`, {
-            method: 'POST',
-            headers: {
-                'apikey': CONFIG.supabaseKey,
-                'Authorization': `Bearer ${CONFIG.supabaseKey}`,
-                'Content-Type': 'application/json',
-                'Prefer': 'return=minimal'
-            },
-            body: JSON.stringify({ year, counter: newCounter, farmer_id: farmerId })
-        });
-
-        return farmerId;
-    } catch (err) {
-        console.error('Farmer ID generation error:', err);
-        // Fallback: timestamp-based ID if Supabase fails
-        const fallback = `AUS/${block}/${year}/${Date.now().toString().slice(-4)}`;
-        return fallback;
+function getPendingRegistrationKey() {
+    if (pendingRegistrationKey) return pendingRegistrationKey;
+    try { pendingRegistrationKey = sessionStorage.getItem(REQUEST_KEY_SESSION_KEY); } catch (_) {}
+    if (!pendingRegistrationKey) {
+        pendingRegistrationKey = crypto.randomUUID();
+        try { sessionStorage.setItem(REQUEST_KEY_SESSION_KEY, pendingRegistrationKey); } catch (_) {}
     }
+    return pendingRegistrationKey;
+}
+
+function clearPendingRegistrationKey() {
+    pendingRegistrationKey = null;
+    try { sessionStorage.removeItem(REQUEST_KEY_SESSION_KEY); } catch (_) {}
+}
+
+const registrationFormForIdempotency = document.getElementById('registrationForm');
+if (registrationFormForIdempotency) {
+    ['input', 'change'].forEach((eventName) => registrationFormForIdempotency.addEventListener(eventName, () => {
+        if (pendingRegistrationKey) clearPendingRegistrationKey();
+    }));
+}
+
+async function registerSubmission(source, payload) {
+    const response = await fetch(REGISTRATION_ENDPOINT, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            apikey: CONFIG.supabaseKey,
+            Authorization: `Bearer ${CONFIG.supabaseKey}`
+        },
+        body: JSON.stringify({ requestKey: getPendingRegistrationKey(), source, payload })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.registered !== true || !result.registrationId || !result.payload) {
+        throw new Error(result.error || `Registration failed (${response.status}). Please retry.`);
+    }
+    return result;
 }
 
 // ==========================================
@@ -423,12 +419,9 @@ async function confirmAndSubmit() {
     btn.disabled = true;
     btn.innerHTML = '<span class="animate-spin inline-block mr-2">⏳</span> जमा हो रहा है...';
     try {
-        const formData = collectFormData();
-
-        // Generate Farmer ID using block name from form
-        btn.innerHTML = '<span class="animate-spin inline-block mr-2">⏳</span> Farmer ID बना रहे हैं...';
-        const farmerId = await generateFarmerId(formData.block);
-        formData.farmerId = farmerId;
+        const submitted = await registerSubmission('farmer', collectFormData());
+        const farmerId = submitted.registrationId;
+        const formData = { ...submitted.payload, farmerId };
 
         // Show Farmer ID on the strip (if user comes back to step 1)
         const idDisplay = document.getElementById('farmerIdDisplay');
@@ -436,6 +429,8 @@ async function confirmAndSubmit() {
 
         const pdfBlob = await generatePDF(formData);
         await sendPDFToTelegram(pdfBlob, formData);
+        clearPendingRegistrationKey();
+        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
         showNotification('✅ पंजीकरण सफलतापूर्वक जमा हो गया!', 'success');
         setTimeout(() => { window.location.reload(); }, 2500);
     } catch (error) {

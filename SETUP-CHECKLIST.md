@@ -39,6 +39,14 @@ web3formsKey: 'YOUR_ACCESS_KEY_HERE',
 
 ---
 
+### Supabase Registration Storage (Aushadhi Yog Org)
+- [ ] In the Aushadhi Yog Supabase project (`yswvzollytzwfrzqodbp`), apply `supabase/migrations/20261221_farmer_collector_submissions.sql` once
+- [ ] Deploy `supabase/functions/registration-submit/index.ts` as the `registration-submit` Edge Function with JWT verification enabled
+- [ ] Confirm the completed form appears in `public.agri_registration_intakes`; it stores the form payload and server-issued registration ID
+- [ ] Keep this table service-role-only; do not add public read/write policies
+
+The website first registers the form with this project, then generates the PDF using the returned ID. Telegram delivery still uses the existing shared `registration-pdf` endpoint configured below.
+
 ### 3️⃣ Telegram PDF Delivery (secure setup)
 - [ ] Telegram me @BotFather se bot token banaya ya purana exposed token revoke karke naya token liya
 - [ ] Bot ko intended Telegram group me add kiya aur document bhejne ki permission di
